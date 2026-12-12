@@ -2,6 +2,9 @@ const SKILLS = ['javascript', 'typescript', 'java', 'python', 'c++', 'sql', 'htm
 
 // True when the skill appears as a whole word, so "java" does not match "javascript"
 function mentions(text, skill) {
+    text = text
+    .replace(/\bnode[ -]?js\b/gi, 'node.js')
+    .replace(/\brest[ -]?apis?\b/gi, 'rest api');
   const escaped = skill.replace(/[.+]/g, '\\$&');
   return new RegExp(`(^|[^a-z0-9+])${escaped}(?![a-z0-9+])`, 'i').test(text);
 }

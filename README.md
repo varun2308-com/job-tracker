@@ -1,29 +1,34 @@
 # Job Application Tracker
 
-Job seekers often lose track of where they applied and which deadlines are close. This app keeps every application in one place.
+Job seekers often lose track of where they applied, which deadlines are close and when to follow up. This app keeps every application in one place and suggests what to do next.
 
 ## Features
-- Add and delete applications
-- Update status (Applied, Assessment, Interview, Offer, Rejected)
-- Search by company or role, filter by status with counts
-- Export all applications to CSV
-- Validation and error messages on client and server
+- Add, edit and delete applications
+- Pipeline board with drag and drop
+- Dashboard with applications, interviews, offers and response rate
+- Reminders for close deadlines and follow-ups
+- Copy a follow-up email
+- Skill match against a job description (keyword matching)
+- Search, CSV export and dark mode
+- Validation and error handling
 
-## Tech stack
-MongoDB, Express, React (Vite), Node.js
+## Technologies
+MongoDB, Mongoose, Express, React (Vite), Node.js
 
 ## Architecture
-React app -> `/api/applications` (Express routes) -> Mongoose model -> MongoDB
+React app → Express routes (/api/applications) → Mongoose model → MongoDB
 
-## Setup
-Needs Node 18+ and MongoDB (local or Atlas).
+## Setup and run
+Needs Node.js 22 or later and MongoDB running locally.
+
+Backend:
 
     cd server
     npm install
-    cp .env.example .env    # set MONGO_URI
+    copy .env.example .env
     npm run dev
 
-In a second terminal:
+Frontend (second terminal):
 
     cd client
     npm install
@@ -40,16 +45,35 @@ Open http://localhost:5173
 | DELETE | /api/applications/:id | Delete |
 
 ## Testing
-Run `npm --prefix server test` from the repository root. This runs the validation and API tests; the API tests require local MongoDB and use only the separate `jobtracker_test` database, not the database configured in `.env`.
+    cd server
+    npm test
 
-## Known limitations
-- No login, so all users share one list
-- No pagination
-- Only status can be edited from the UI
-- No automated UI tests
+14 tests cover validation and all four routes. API tests use a separate jobtracker_test database.
 
 ## Screenshots
-_Add screenshots here._
+![Board](screenshots/board.png)
+![Dark mode](screenshots/dark.png)
+![CSV export](screenshots/csv.png)
 
 ## AI development experience
-_To be written: how Code0 was used, with 3-5 tasks (what it helped with, what I verified, the outcome)._
+The starting code and UI were built with help from another AI tool (Claude). I then used Code0 (CodeZero) for these tasks.
+
+### 1. CSV export
+- **How Code0 helped:** planned and wrote the Export CSV feature.
+- **What I verified:** all applications appeared in Excel, and a note with commas and quotes stayed in one cell.
+- **Outcome:** working. The files were first saved to my old folder, so I copied them to the cloned one.
+
+### 2. API tests
+- **How Code0 helped:** moved the app into app.js and wrote tests for the four routes.
+- **What I verified:** I ran the tests and they hung.
+- **Outcome:** the server started before the test waited for it. I fixed this with help from Claude, and all 14 tests pass.
+
+### 3. Code review of skill match
+- **How Code0 helped:** found missed spellings such as NodeJS, underscore false matches and a limited skill list.
+- **What I verified:** "NodeJS, React" with the skill "React" showed 100%, which was wrong.
+- **Outcome:** I fixed it with help from Claude, and it now shows 50%.
+
+## Known limitations
+- No login or pagination
+- No automated UI tests
+- Skill match only knows a fixed list of skills
