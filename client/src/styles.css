@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Manrope, system-ui, sans-serif; background: #eef1f8; color: #19213d; }
+header { background: #232b5d; color: #fff; padding: 28px max(16px, calc((100% - 1200px) / 2)) 64px; }
+h1 { margin: 0 0 20px; font-weight: 800; }
+dl { display: flex; flex-wrap: wrap; gap: 40px; margin: 0; }
+dt { font-size: 0.85rem; color: #bcc4f0; }
+dd { margin: 0; font-size: 2rem; font-weight: 800; }
+main { max-width: 1232px; margin: -40px auto 32px; padding: 0 16px; }
+input, select, button { font: inherit; padding: 10px 12px; border: 1px solid #cbd2e6; border-radius: 8px; background: #fff; color: inherit; }
+button { background: #4651d8; border-color: #4651d8; color: #fff; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: 0.6; }
+button.plain { background: transparent; color: #4651d8; border-color: transparent; padding: 4px 8px; }
+button.danger { color: #b3261e; }
+:focus-visible { outline: 3px solid #f2a93b; outline-offset: 1px; }
+form, .next { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 8px 24px #232b5d1f; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.message { color: #176b45; font-weight: 600; }
+.error { color: #b3261e; }
+h2 { font-size: 1rem; margin: 0 0 12px; }
+.next { margin-top: 16px; }
+.next p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 0; }
+.urgent { color: #b3261e; }
+.search { width: 100%; margin: 20px 0 12px; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 12px; overflow-x: auto; align-items: start; }
+.column { --tone: #4651d8; background: #e2e7f4; border-radius: 12px; border-top: 4px solid var(--tone); padding: 12px; }
+.assessment { --tone: #d98a0b; }
+.interview { --tone: #7b3fc4; }
+.offer { --tone: #17855a; }
+.rejected { --tone: #7a8199; }
+h2 span { float: right; color: var(--tone); }
+article { background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 8px; overflow-wrap: anywhere; }
+h3 { margin: 0; font-size: 1rem; }
+article p { margin: 2px 0 8px; }
+small { display: block; color: #5b6385; }
+article select { width: 100%; margin: 8px 0 4px; padding: 6px; }
+.empty { color: #5b6385; font-size: 0.9rem; }
