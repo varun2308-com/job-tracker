@@ -6,6 +6,7 @@ Job seekers often lose track of where they applied and which deadlines are close
 - Add and delete applications
 - Update status (Applied, Assessment, Interview, Offer, Rejected)
 - Search by company or role, filter by status with counts
+- Export all applications to CSV
 - Validation and error messages on client and server
 
 ## Tech stack

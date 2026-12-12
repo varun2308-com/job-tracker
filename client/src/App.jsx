@@ -97,6 +97,28 @@ export default function App() {
     }
   }
 
+  function exportCsv() {
+    const rows = [
+      ['Company', 'Role', 'Status', 'Deadline', 'Notes'],
+      ...items.map((item) => [
+        item.company,
+        item.role,
+        item.status,
+        item.deadline?.slice(0, 10) || '',
+        item.notes || '',
+      ]),
+    ];
+    const csv = rows
+      .map((row) => row.map((value) => `"${String(value ?? '').replace(/"/g, '""')}"`).join(','))
+      .join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'applications.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function copyFollowUp({ company, role }) {
     const text = `Subject: Following up on my ${role} application\n\nDear ${company} Hiring Team,\n\nI applied for the ${role} position and wanted to ask about the status of my application. I remain very interested and would be glad to share any further details.\n\nThank you,\n`;
     try {
@@ -157,6 +179,7 @@ export default function App() {
 
         <SkillMatch />
 
+        <button onClick={exportCsv} disabled={loading}>Export CSV</button>
         <input className="search" placeholder="Search company or role" aria-label="Search" value={search} onChange={(e) => setSearch(e.target.value)} />
         {loading && <p>Loading…</p>}
 
