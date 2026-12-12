@@ -40,13 +40,13 @@ Open http://localhost:5173
 | DELETE | /api/applications/:id | Delete |
 
 ## Testing
-`cd server && npm test` runs the validation tests.
+Run `npm --prefix server test` from the repository root. This runs the validation and API tests; the API tests require local MongoDB and use only the separate `jobtracker_test` database, not the database configured in `.env`.
 
 ## Known limitations
 - No login, so all users share one list
 - No pagination
 - Only status can be edited from the UI
-- No automated API or UI tests
+- No automated UI tests
 
 ## Screenshots
 _Add screenshots here._
