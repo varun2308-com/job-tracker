@@ -35,3 +35,30 @@ article p { margin: 2px 0 8px; }
 small { display: block; color: #5b6385; }
 article select { width: 100%; margin: 8px 0 4px; padding: 6px; }
 .empty { color: #5b6385; font-size: 0.9rem; }
+
+/* Extras: skill match, drag and drop, effects and dark mode */
+header { background: linear-gradient(120deg, #1b2150, #3b3fa8); position: relative; }
+.theme { position: absolute; top: 20px; right: 20px; background: #ffffff22; border-color: #ffffff55; }
+.match { background: #fff; border-radius: 14px; padding: 14px 16px; margin-top: 16px; }
+summary { cursor: pointer; font-weight: 600; }
+textarea { font: inherit; padding: 10px 12px; border: 1px solid #cbd2e6; border-radius: 8px; background: #fff; color: inherit; }
+.match textarea, .match input { width: 100%; margin-top: 10px; }
+progress { width: 100%; accent-color: #17855a; }
+article { cursor: grab; border: 1px solid transparent; transition: transform 0.15s, box-shadow 0.15s; animation: appear 0.25s ease-out; }
+article:hover { transform: translateY(-3px); box-shadow: 0 8px 18px #232b5d26; border-color: #4651d8; }
+button:hover:not(:disabled) { filter: brightness(1.12); }
+.message { position: fixed; right: 16px; bottom: 16px; background: #fff; padding: 12px 18px; border-radius: 10px; box-shadow: 0 8px 24px #0003; animation: appear 0.2s ease-out; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { article, .message { animation: none; transition: none; } }
+
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="dark"] body { background: #11142a; color: #e7e9f7; }
+[data-theme="dark"] :is(form, .next, .match, article, .message, input, select, textarea) { background: #1d2140; }
+[data-theme="dark"] .column { background: #171a34; }
+[data-theme="dark"] :is(input, select, textarea) { border-color: #3b4170; }
+[data-theme="dark"] :is(small, .empty) { color: #a6add3; }
+[data-theme="dark"] button.plain { color: #9da6ff; }
+[data-theme="dark"] :is(button.danger, .urgent, .error) { color: #ff8f87; }
+
+/* Keep the form above the header */
+main { position: relative; z-index: 1; }

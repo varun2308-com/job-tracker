@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import * as api from './api.js';
 import { nextAction, responseRate } from './insights.js';
+import SkillMatch from './SkillMatch.jsx';
 
 const STATUSES = ['Applied', 'Assessment', 'Interview', 'Offer', 'Rejected'];
 const EMPTY = { company: '', role: '', status: 'Applied', deadline: '', notes: '' };
@@ -13,6 +14,26 @@ export default function App() {
   const [message, setMessage] = useState({ text: '', isError: false });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
+
+  function handleDrop(e, status) {
+    e.preventDefault();
+    const item = items.find((i) => i._id === e.dataTransfer.getData('text/plain'));
+    if (item && item.status !== status) changeStatus(item, status);
+  }
+
+  // Hide the popup after 3 seconds
+  useEffect(() => {
+    if (!message.text) return;
+    const timer = setTimeout(() => setMessage({ text: '', isError: false }), 3000);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   const showError = (err) => setMessage({ text: err.message, isError: true });
   const showInfo = (text) => setMessage({ text, isError: false });
@@ -97,6 +118,7 @@ export default function App() {
   return (
     <>
       <header>
+        <button className="theme" onClick={() => setDark(!dark)}>{dark ? 'Light mode' : 'Dark mode'}</button>
         <h1>Job Application Tracker</h1>
         <dl>
           <div><dt>Applications</dt><dd>{items.length}</dd></div>
@@ -133,6 +155,8 @@ export default function App() {
           </section>
         )}
 
+        <SkillMatch />
+
         <input className="search" placeholder="Search company or role" aria-label="Search" value={search} onChange={(e) => setSearch(e.target.value)} />
         {loading && <p>Loading…</p>}
 
@@ -140,11 +164,11 @@ export default function App() {
           {STATUSES.map((status) => {
             const column = visible.filter((i) => i.status === status);
             return (
-              <section key={status} className={`column ${status.toLowerCase()}`}>
+              <section key={status} className={`column ${status.toLowerCase()}`} onDragOver={(e) => e.preventDefault()} onDrop={(e) => handleDrop(e, status)}>
                 <h2>{status} <span>{column.length}</span></h2>
                 {column.length === 0 && <p className="empty">Nothing here yet</p>}
                 {column.map((item) => (
-                  <article key={item._id}>
+                  <article key={item._id} draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', item._id)}>
                     <h3>{item.company}</h3>
                     <p>{item.role}</p>
                     {item.deadline && <small>Deadline: {new Date(item.deadline).toLocaleDateString('en-IN', { timeZone: 'UTC' })}</small>}
